@@ -45,9 +45,15 @@ burrowtime timetable status</code></pre>
   <p>Rounding is off by default. If needed, set <code>--rounding up</code> and
     <code>--increment 15m</code> when configuring, or override rounding for one
     mapping. Rounding changes only the exported end time.</p>
+  <p>Matching entries on the same local day combine after rounding. The combined
+    upload starts at the earliest entry and lasts the sum of their export
+    durations; local sessions remain separate. Grouped uploads keep a stable
+    import ID for retries.</p>
+  <p><a href="../sessions/">Session messages</a> stay local. Export descriptions
+    still come from tags unless you edit the description during review.</p>
 
   <h2>Retry safely</h2>
-  <p>Every upload carries <code>source=burrowtime</code> and the frame's stable ID
+  <p>Every upload carries <code>source=burrowtime</code> and a stable frame or group ID
     as <code>external_id</code>. If a response is lost after Timetable creates
     the entry, rerunning sync sends the same request and Timetable returns the
     existing entry. A changed body with the same ID causes a conflict, which

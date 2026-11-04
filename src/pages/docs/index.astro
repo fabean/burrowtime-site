@@ -6,7 +6,7 @@ const base = import.meta.env.BASE_URL;
 
 <DocsLayout
   title="Documentation"
-  description="Install BurrowTime, connect a coding agent, use the MCP server, and keep your Watson-compatible time data under your control."
+  description="Install BurrowTime, track and edit sessions, explore terminal reports, or connect a coding agent while keeping your data local."
 >
   <h2>Pick a path</h2>
   <p>
@@ -16,6 +16,16 @@ const base = import.meta.env.BASE_URL;
   </p>
 
   <div class="docs-card-grid">
+    <a class="docs-card" href={`${base}docs/sessions/`}>
+      <h2>Record and edit sessions</h2>
+      <p>Use guided forms, flexible local times, optional minute precision, and session messages.</p>
+      <span>Session guide →</span>
+    </a>
+    <a class="docs-card" href={`${base}docs/terminal-ui/`}>
+      <h2>Use the terminal UI</h2>
+      <p>Browse Log, Report, and daily Aggregate views, then edit completed work.</p>
+      <span>Controls and demos →</span>
+    </a>
     <a class="docs-card" href={`${base}docs/timetable/`}>
       <h2>Export to Timetable</h2>
       <p>Map local projects, review entries, and retry safely with stable import IDs.</p>
@@ -47,6 +57,15 @@ const base = import.meta.env.BASE_URL;
       <span>Migration guide →</span>
     </a>
   </div>
+
+  <h2>New in v0.5.0</h2>
+  <p>
+    Guided start and add forms, interactive session editing, session messages,
+    flexible local time input, and the daily Aggregate view are available in
+    <a href="https://github.com/fabean/BurrowTime/releases/tag/v0.5.0">v0.5.0</a>.
+    The session and terminal UI guides show how to use them. Existing CLI
+    commands and Watson-compatible core files keep working.
+  </p>
 
   <h2>The short version</h2>
   <pre><code>go install github.com/fabean/BurrowTime/cmd/burrowtime@latest

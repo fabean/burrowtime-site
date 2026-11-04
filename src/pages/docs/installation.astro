@@ -21,6 +21,14 @@ burrowtime capabilities --json</code></pre>
     export connectors.
   </p>
   <p><a href="https://github.com/fabean/BurrowTime/releases/latest">Open the latest GitHub release</a>.</p>
+  <p>
+    <a href="https://github.com/fabean/BurrowTime/releases/tag/v0.5.0">v0.5.0</a>
+    includes guided session forms, interactive editing, messages, and the
+    Aggregate terminal view. If you installed with Go, rerun the
+    <code>go install</code> command above to update, then check
+    <code>burrowtime --version</code>. Update optional connectors alongside the
+    main executable.
+  </p>
 
   <h2>Build from source</h2>
   <pre><code>git clone https://github.com/fabean/BurrowTime.git
@@ -48,7 +56,9 @@ burrowtime --data-dir /path/to/test-data report --week</code></pre>
 
   <h2>Next step</h2>
   <p>
-    Run <code>burrowtime</code> to open the terminal UI. If you want a coding
+    Run <code>burrowtime</code> to open the <a href="../terminal-ui/">terminal UI</a>,
+    or <code>burrowtime start -i</code> for a <a href="../sessions/">guided session</a>.
+    If you want a coding
     agent to track its own task, continue to the <a href="../agent-time-tracking/">agent time tracking guide</a>.
   </p>
 </DocsLayout>

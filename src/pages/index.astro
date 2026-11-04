@@ -62,6 +62,22 @@ const base = import.meta.env.BASE_URL;
   <section class="demo-section">
     <div class="shell">
       <div class="section-heading">
+        <p class="eyebrow">New in v0.5.0</p>
+        <h2>Record the work. Keep the context.</h2>
+        <p>Start or add sessions with a guided form, attach a message without
+          changing your ticket tags, and review edits before saving. Flexible
+          local times and optional minute precision fit the way you record work.</p>
+        <div class="hero-actions">
+          <a class="button" href={`${base}docs/sessions/`}>Session guide</a>
+          <a class="button secondary" href="https://github.com/fabean/BurrowTime/releases/tag/v0.5.0">Get v0.5.0</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <div class="shell">
+      <div class="section-heading">
         <p class="eyebrow">Optional export connectors</p>
         <h2>Track locally. Review. Send when ready.</h2>
         <p>Map local projects to Clockify or Timetable, review completed entries,
@@ -83,17 +99,19 @@ const base = import.meta.env.BASE_URL;
       <div class="section-heading centered">
         <p class="eyebrow">The real interface</p>
         <h2>Reports that belong in a terminal.</h2>
-        <p>Browse ranges, switch between logs and reports, and filter without leaving the keyboard.</p>
+        <p>Browse Log, Report, and daily Aggregate views. Filter work, toggle messages,
+          and edit completed sessions without leaving the keyboard.</p>
+        <p><a href={`${base}docs/terminal-ui/`}>Explore the terminal UI and controls</a>.</p>
       </div>
       <figure class="demo-frame">
         <img
-          src={`${base}burrowtime-tui.gif`}
-          alt="BurrowTime terminal UI showing a weekly report, changing its range, and filtering for a client project"
+          src={`${base}burrowtime-aggregate-tui.gif`}
+          alt="BurrowTime Aggregate view showing daily project and ticket totals with date ranges and filtering"
           width="1200"
           height="760"
           loading="lazy"
         />
-        <figcaption>Recorded with VHS. <a href={`${base}burrowtime-tui.gif`}>Open the full-size demo</a>.</figcaption>
+        <figcaption>Daily totals in Aggregate, recorded with VHS. <a href={`${base}burrowtime-aggregate-tui.gif`}>Open the full-size demo</a>.</figcaption>
       </figure>
     </div>
   </section>
@@ -188,7 +206,7 @@ const base = import.meta.env.BASE_URL;
           <p>Installed track-time-with-burrowtime for codex</p>
           <p><span class="prompt">$</span> burrowtime skill doctor codex</p>
           <p>OK skill for codex</p>
-          <p>OK burrowtime v0.3.0 supports agent protocol 1</p>
+          <p>OK burrowtime 0.5.0 on PATH supports agent protocol 1</p>
           <p>&nbsp;</p>
           <p class="muted">Prompt your agent:</p>
           <p>"Track this work in BurrowTime under</p>

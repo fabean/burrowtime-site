@@ -87,6 +87,14 @@ burrowtime agent recover</code></pre>
 
   <h2>Use the protocol directly</h2>
   <p>
+    Direct agent commands can add session messages with <code>-m</code> on
+    <code>agent start</code> or <code>agent stop</code>. A stop message replaces
+    the running session's message; repeated stops keep the completed session
+    and other timers unchanged. Messages appear in ordinary logs and reports.
+    See <a href="../sessions/">sessions and messages</a> for display and storage.
+    Human minute-precision settings do not round agent-owned timers.
+  </p>
+  <p>
     Integrations can call the agent commands with JSON and retain the returned
     <code>session.id</code>. Clients with MCP support can use the bundled
     <a href="../mcp/">MCP server</a> instead.

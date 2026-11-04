@@ -55,9 +55,53 @@ burrowtime start --concurrent "background export" +ops
 burrowtime stop --timer 4e169a2
 burrowtime stop --all</code></pre>
 
+  <h2>Guided setup and editing</h2>
+  <pre><code>burrowtime start --interactive
+burrowtime add --interactive
+burrowtime edit --interactive
+burrowtime edit -i 5f3a9c1</code></pre>
+  <p>
+    Start and add forms let you choose projects and tags, enter times and a
+    message, and confirm a summary. The editor selects a completed session and
+    reviews changes before saving. <code>-i</code> is the short form of
+    <code>--interactive</code>; a terminal is required. See
+    <a href="../sessions/">sessions and messages</a> for setup, and the
+    <a href="../terminal-ui/">terminal UI guide</a> for editing controls.
+  </p>
+
+  <h2>Local times and minute precision</h2>
+  <pre><code>burrowtime start "client portal" +PORTAL-42 --at "9am"
+burrowtime stop --at "2:30 PM"
+burrowtime add "client portal" +PORTAL-42 \
+  --from "yesterday 09:30" --to "yesterday 11:15"
+
+burrowtime config options.time_precision minute</code></pre>
+  <p>
+    Time-only input means today in your local timezone. Use both dates for
+    overnight work. Minute precision floors automatically captured human timer
+    boundaries; explicit seconds, agent-owned timers, and saved sessions keep
+    their precision. See the <a href="../sessions/">time input guide</a> for
+    wizard and editor date rules.
+  </p>
+
+  <h2>Session messages</h2>
+  <pre><code>burrowtime start "client portal" +PORTAL-42 -m "Investigating the issue"
+burrowtime stop -m "Fixed the mapping and added tests"
+burrowtime edit -1 -m "Updated description"
+burrowtime edit -1 -m ""
+burrowtime aggregate --from yesterday --show-messages</code></pre>
+  <p>
+    <code>-m</code> / <code>--message</code> adds context without changing project
+    or tag totals. Stop replaces a start message only when you provide the flag.
+    An empty message clears it. Messages also appear in JSON and CSV logs.
+    See the <a href="../sessions/">session guide</a> for display, backup, and
+    export behavior.
+  </p>
+
   <h2>Machine-readable output</h2>
   <pre><code>burrowtime log --all --json | jq '.[0]'
 burrowtime report --month --csv > august.csv
+burrowtime start --concurrent --json "background export" +ops -m "Preparing files"
 burrowtime capabilities --json</code></pre>
 
   <h2>Reports and filters</h2>
@@ -65,7 +109,14 @@ burrowtime capabilities --json</code></pre>
 burrowtime log --month --project "client portal"
 burrowtime report --week --tag billable
 burrowtime report --from 2026-08-01 --to 2026-08-15
-burrowtime aggregate --year</code></pre>
+burrowtime aggregate --from 2026-01-01 --to 2026-12-31</code></pre>
+  <p>
+    Log and Report accept shortcut ranges such as <code>--day</code>,
+    <code>--week</code>, <code>--month</code>, and <code>--all</code>.
+    CLI Aggregate uses explicit <code>--from</code> / <code>--to</code> dates
+    and defaults to the last seven days. In the terminal UI, Aggregate shares
+    the range selector and filter with Log and Report.
+  </p>
 
   <h2>Shell completion</h2>
   <pre><code># Bash

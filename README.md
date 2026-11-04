@@ -25,7 +25,7 @@ artifact.
 Pages live in `src/pages/`, shared layouts in `src/layouts/`, and global styles
 in `src/styles/global.css`. The terminal recordings are generated from the VHS
 tapes in the CLI repository's `docs/vhs/` directory. Run `make demos` there,
-then copy the three `assets/burrowtime-*.gif` recordings into this project's
+then copy the relevant `assets/burrowtime-*.gif` recordings into this project's
 `public/` directory. This site builds independently of the CLI checkout.
 
 The site does not use analytics, cookies, client frameworks, or third-party

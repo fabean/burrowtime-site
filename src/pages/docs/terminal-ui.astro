@@ -1,0 +1,117 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<DocsLayout
+  title="Terminal UI"
+  description="Browse logs, project reports, and daily aggregates; create sessions and edit completed work from the keyboard."
+>
+  <h2>Open the dashboard</h2>
+  <pre><code>burrowtime</code></pre>
+  <p>
+    Run BurrowTime without a subcommand in a terminal to open the dashboard.
+    It reads the same local files as the CLI. Browse recorded work in Log,
+    Report, and Aggregate, or choose Start or Commands to run a CLI action.
+    For <a href="../sessions/">guided session forms</a>, run
+    <code>burrowtime start -i</code> or <code>burrowtime add -i</code>.
+  </p>
+  <table>
+    <thead><tr><th>Key</th><th>Action</th></tr></thead>
+    <tbody>
+      <tr><td>↑ / ↓ or <code>j</code> / <code>k</code></td><td>Move through actions or scroll a view.</td></tr>
+      <tr><td>Enter</td><td>Open the selected action.</td></tr>
+      <tr><td><code>l</code> / <code>r</code> / <code>a</code></td><td>Open Log, Report, or Aggregate from the dashboard.</td></tr>
+      <tr><td>Tab</td><td>Cycle through Log, Report, and Aggregate.</td></tr>
+      <tr><td>← / →</td><td>Change the date range.</td></tr>
+      <tr><td><code>/</code></td><td>Filter by project, tag, frame ID, or date.</td></tr>
+      <tr><td><code>m</code></td><td>Show or hide messages in the current view.</td></tr>
+      <tr><td><code>e</code></td><td>Select a completed Log session to edit.</td></tr>
+      <tr><td><code>s</code> / <code>x</code></td><td>Start or stop a timer.</td></tr>
+      <tr><td><code>b</code> / Esc</td><td>Go back.</td></tr>
+      <tr><td><code>q</code></td><td>Quit.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Choose a view</h2>
+  <ul>
+    <li><strong>Log</strong> lists individual sessions and their messages. Use it to inspect a time interval or choose a session to edit.</li>
+    <li><strong>Report</strong> summarizes time by project and tag across the selected range.</li>
+    <li><strong>Aggregate</strong> breaks the range into daily totals, then projects and tags within each day. Untagged time remains included.</li>
+  </ul>
+  <p>
+    Date ranges and filters work across all three views. Overlapping concurrent
+    timers each contribute their own duration, so the combined total can exceed
+    elapsed wall-clock time. Sessions spanning midnight contribute to the
+    matching daily intervals in Aggregate.
+  </p>
+  <figure class="demo-frame">
+    <img src={`${base}burrowtime-aggregate-tui.gif`}
+      alt="BurrowTime Aggregate view grouping recorded work by day, project, and ticket, with date ranges and filtering"
+      width="1200" height="760" loading="lazy" />
+    <figcaption>Daily totals in Aggregate. <a href={`${base}burrowtime-aggregate-tui.gif`}>Open the full-size demo</a>.</figcaption>
+  </figure>
+
+  <h2>Show session messages</h2>
+  <p>
+    Log shows messages below each session by default. Report and Aggregate hide
+    them until you press <code>m</code>. Each view remembers its own visibility
+    setting while the dashboard is open. Messages appear below their project
+    and tag; untagged messages appear directly below the project total.
+    Toggling messages never changes recorded time or totals.
+  </p>
+  <figure class="demo-frame">
+    <img src={`${base}burrowtime-session-messages-tui.gif`}
+      alt="BurrowTime showing messages beneath Log sessions and toggling grouped messages in Report"
+      width="1200" height="760" loading="lazy" />
+    <figcaption>Messages provide context without creating new reporting groups.</figcaption>
+  </figure>
+
+  <h2 id="edit-a-completed-session">Edit a completed session</h2>
+  <ol>
+    <li>Open Log. Use <code>/</code> to filter by project, tag, ID, or date, then Enter to finish searching. Press <code>e</code> to select a session and move with the arrows or <code>j</code>/<code>k</code>.</li>
+    <li>Press Enter on a session to open its form. Use arrows or Tab to choose the project, tags, start, end, or message field. Press Enter to edit.</li>
+    <li>Type the new value. Ctrl+U clears the field; Enter applies it to the form. Separate tags with commas.</li>
+    <li>Press <code>s</code> from the form, Ctrl+S from a field, or select Save Changes to review the summary. Confirm with Enter or <code>y</code>.</li>
+  </ol>
+  <p>
+    Esc in a field keeps its previous value. Esc at the save summary returns to
+    the form. Esc from the form or session selector cancels without saving;
+    Ctrl+C cancels from any step. Blank projects, future times, and end times
+    that are not after the start are rejected before saving.
+  </p>
+  <p>
+    Time-only edits keep each field's original date, so an overnight session's
+    end stays on its own date. You can also enter a full date and time. Saved
+    sessions retain their seconds unless you deliberately change them.
+  </p>
+  <figure class="demo-frame">
+    <img src={`${base}burrowtime-session-edit-tui.gif`}
+      alt="BurrowTime selecting a completed session, editing its timestamps, reviewing changes, and saving the updated duration"
+      width="1200" height="760" loading="lazy" />
+    <figcaption>Review changes before saving. <a href={`${base}burrowtime-session-edit-tui.gif`}>Open the full-size demo</a>.</figcaption>
+  </figure>
+  <p>
+    The selector omits active timers and completed agent-owned sessions. Use
+    the ordinary <code>burrowtime edit</code> command to edit an active primary
+    timer in your configured editor. The interactive selector is also available
+    directly as <code>burrowtime edit --interactive</code> or
+    <code>burrowtime edit -i ID</code>.
+  </p>
+
+  <h2>Handle running timers</h2>
+  <p>
+    Starting a project while another timer is running offers a choice: stop
+    the running timers and replace them, or keep them running and add a
+    concurrent timer. Esc cancels. With multiple timers, Stop opens a picker
+    for one timer or all timers. Stopping the primary promotes another timer
+    while preserving its message and agent ownership.
+  </p>
+  <p>
+    Scripts and redirected commands do not open these pickers. Use
+    <code>start --stop</code>, <code>start --concurrent</code>,
+    <code>stop --timer ID</code>, or <code>stop --all</code> explicitly. See the
+    <a href="../cli/">CLI reference</a> for examples.
+  </p>
+</DocsLayout>

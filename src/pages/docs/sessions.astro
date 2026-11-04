@@ -1,0 +1,149 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<DocsLayout
+  title="Sessions, times, and messages"
+  description="Start or add work with a guided form, enter local times, and keep session notes separate from your project and ticket tags."
+>
+  <h2>Start with a guided form</h2>
+  <p>
+    Use the optional wizard when you want to choose a recent project, browse its
+    tags, and review a timer before starting it. To record completed work, use
+    the add wizard instead:
+  </p>
+  <pre><code>burrowtime start --interactive
+burrowtime add --interactive
+
+# Short forms
+burrowtime start -i
+burrowtime add -i</code></pre>
+  <p>
+    Existing arguments prefill the form. For example,
+    <code>burrowtime start -i "client portal" +PORTAL-42 --at "9am"</code>
+    starts with that project, tag, and time ready to review. Interactive commands
+    require a terminal; scripts can keep using ordinary commands with explicit flags.
+  </p>
+  <figure class="demo-frame">
+    <img src={`${base}burrowtime-session-wizard.gif`}
+      alt="BurrowTime choosing a recent project and tags, starting a timer, and adding completed work through guided forms"
+      width="1200" height="760" loading="lazy" />
+    <figcaption>Guided start and add. <a href={`${base}burrowtime-session-wizard.gif`}>Open the full-size demo</a>.</figcaption>
+  </figure>
+
+  <h3>Choose a project and tags</h3>
+  <ul>
+    <li>Type to filter projects, use the arrow keys to browse, and press Enter to select. Use Ctrl+N to create a new project.</li>
+    <li>At the tag step, enter new tags separated by commas, or highlight a suggestion and press Enter or Tab to add it. Selected tags disappear from the suggestions.</li>
+    <li>Use Ctrl+N to finish selecting tags. Enter also advances when no suggestions remain.</li>
+    <li>Enter accepts the start wizard's current-time default. The add wizard requires both start and end times.</li>
+    <li>Add an optional message, then review the summary and press Enter to confirm. Esc goes back; Ctrl+C cancels without creating a session.</li>
+  </ul>
+
+  <h2>Enter times in your local timezone</h2>
+  <p>
+    Both direct commands and guided forms accept 24-hour and AM/PM times.
+    A time without a date means today in your local timezone. Use an explicit
+    date for historical work, or prefix a time with <code>today</code> or
+    <code>yesterday</code>:
+  </p>
+  <pre><code>burrowtime start "client portal" +PORTAL-42 --at "9am"
+burrowtime stop --at "11:30 AM"
+
+burrowtime add "client portal" +PORTAL-42 \
+  --from "yesterday 9:30 AM" --to "yesterday 11:15 AM"
+
+burrowtime add "client portal" +maintenance \
+  --from "2026-11-02 23:30" --to "2026-11-03 00:30"</code></pre>
+  <p>
+    Give both dates for overnight work. BurrowTime does not silently move an
+    earlier end time to the next day. In the add wizard, a time-only end uses
+    the start date. When editing a saved session, time-only values keep the
+    original date of the start or end field, including overnight sessions.
+    The <code>TZ</code> environment variable can select another timezone.
+  </p>
+
+  <h3>Use minute precision for human timers</h3>
+  <pre><code>burrowtime config options.time_precision minute
+
+# Restore second precision
+burrowtime config options.time_precision second</code></pre>
+  <p>
+    Minute mode floors automatically captured starts and stops to the beginning
+    of the minute. It applies to ordinary starts, stops, restarts, and concurrent
+    human timers, including the wizard's current-time default. Explicit seconds
+    remain exact. Agent-owned timers and saved history keep their precision.
+    Export rounding is a separate setting on the
+    <a href="../clockify/">Clockify</a> and <a href="../timetable/">Timetable</a> connectors.
+  </p>
+  <figure class="demo-frame">
+    <img src={`${base}burrowtime-flexible-datetime.gif`}
+      alt="BurrowTime accepting AM/PM and 24-hour times and enabling minute precision for human timers"
+      width="1200" height="700" loading="lazy" />
+    <figcaption>Local time input and optional minute precision.</figcaption>
+  </figure>
+
+  <h2>Add a message without changing your tags</h2>
+  <p>
+    Use <code>-m</code> or <code>--message</code> to describe what happened in a
+    session. Projects and tags still determine reporting groups; different
+    messages on the same ticket do not split its totals.
+  </p>
+  <pre><code>burrowtime start "client portal" +PORTAL-42 -m "Investigating the migration"
+burrowtime stop -m "Fixed the mapping and added tests"
+
+burrowtime add "client portal" +PORTAL-42 \
+  --from "yesterday 10am" --to "yesterday 11am" -m "Completed QA"
+
+burrowtime edit -1 -m "Updated description"
+burrowtime edit -1 -m ""</code></pre>
+  <p>
+    A stop message replaces the message from the start. Omit it to keep the
+    original, or pass an empty message to clear it. With multiple timers, use
+    <code>stop --timer ID -m "message"</code> for one timer, or
+    <code>stop --all -m "message"</code> to apply the same message to every timer
+    you stop. A rejected stop leaves the existing messages intact.
+  </p>
+  <figure class="demo-frame">
+    <img src={`${base}burrowtime-session-messages.gif`}
+      alt="BurrowTime saving a session message, replacing it on stop, and displaying it below a project and ticket total"
+      width="1200" height="700" loading="lazy" />
+    <figcaption>Session descriptions stay separate from tags and totals.</figcaption>
+  </figure>
+
+  <h3>Read and export messages</h3>
+  <pre><code>burrowtime log --all --json
+burrowtime log --all --csv
+burrowtime aggregate --from yesterday --show-messages</code></pre>
+  <p>
+    JSON and CSV logs include session messages, and <code>start --json</code>
+    includes the new timer's message when supplied. CLI Aggregate hides messages
+    by default; <code>--show-messages</code> lists them under their project and
+    tag. Untagged messages appear directly under the project. Repeated messages
+    in a group appear once.
+  </p>
+  <p>
+    In the <a href="../terminal-ui/">terminal UI</a>, Log shows messages by
+    default. Report and Aggregate start with messages hidden. Press <code>m</code>
+    to toggle the current view independently.
+  </p>
+  <p>
+    Messages live in the <code>session_messages</code> companion file in your
+    data directory. Include it when backing up BurrowTime. Watson's core files
+    remain compatible. Connector descriptions still come from your tags;
+    session messages stay local unless you copy them into an export's review.
+  </p>
+
+  <h2>Edit a saved session</h2>
+  <pre><code>burrowtime edit --interactive
+burrowtime edit -i 5f3a9c1</code></pre>
+  <p>
+    Select a completed session, then change its project, tags, start, end, or
+    message. Press <code>s</code> from the form or Ctrl+S while editing to review
+    the save summary. Confirm with Enter. The
+    <a href="../terminal-ui/#edit-a-completed-session">terminal UI guide</a>
+    explains selection, field controls, and cancellation.
+  </p>
+</DocsLayout>

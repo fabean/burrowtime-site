@@ -10,8 +10,9 @@ import DocsLayout from '../../layouts/DocsLayout.astro';
   <p>
     BurrowTime targets Watson 2.1.0 command behavior and preserves the
     <code>config</code>, <code>frames</code>, <code>state</code>, and
-    <code>last_sync</code> formats. Its agent and concurrent-timer metadata lives
-    in separate companion files.
+    <code>last_sync</code> formats. Its agent, concurrent-timer, and session-message
+    metadata lives in separate companion files. Include those files in a full
+    BurrowTime backup; Watson copies contain the four compatible core files only.
   </p>
 
   <h2>Move from Watson</h2>
@@ -22,6 +23,8 @@ import DocsLayout from '../../layouts/DocsLayout.astro';
   </p>
   <pre><code>burrowtime migrate from-watson</code></pre>
   <p>If BurrowTime already has data, it confirms replacement and creates a timestamped backup.</p>
+  <p>Source and destination must be different directories. BurrowTime also rejects
+    aliases through symlinks that resolve to the same directory.</p>
 
   <h2>Move back to Watson</h2>
   <pre><code>burrowtime migrate to-watson</code></pre>

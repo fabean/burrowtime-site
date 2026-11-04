@@ -55,6 +55,9 @@ burrowtime stop</code></pre>
     and joined with spaces. No tags means an empty description unless you edit it.</p>
   <p>These are descriptions, not native Clockify tags or task assignments. Previously
     uploaded descriptions are not rewritten automatically.</p>
+  <p><a href="../sessions/">Session messages</a> stay local. They are not appended
+    to the description automatically; edit the export's description during review
+    if you want different text.</p>
 
   <h2>Round each completed entry</h2>
   <p>Rounding is off by default. Choose <code>up</code> to round up or
@@ -64,6 +67,11 @@ burrowtime stop</code></pre>
   <p>Rounding adjusts the exported end time and can create overlaps or cross
     midnight. Your local timestamps stay exact. An edited duration overrides
     rounding for that upload.</p>
+  <p>After rounding, entries on the same local day with the same local project,
+    destination, tags, and billable setting combine into one upload. It starts at
+    the earliest entry and lasts the sum of the rounded durations. For example,
+    three matching 2-minute entries rounded up to 15 minutes become one 45-minute
+    upload. Their local sessions remain separate.</p>
 
   <h2>Rerun without uploading the same entry twice</h2>
   <p>BurrowTime keeps configuration in <code>integrations.json</code> and upload

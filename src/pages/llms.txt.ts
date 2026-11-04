@@ -11,6 +11,8 @@ export const GET: APIRoute = ({ site }) => {
 
 - [Start here](${link('docs/')})
 - [Installation](${link('docs/installation/')})
+- [Sessions, local times, and messages](${link('docs/sessions/')})
+- [Terminal UI and interactive editing](${link('docs/terminal-ui/')})
 - [Agent time tracking](${link('docs/agent-time-tracking/')})
 - [MCP server](${link('docs/mcp/')})
 - [Optional Clockify plugin](${link('docs/clockify/')})
@@ -22,6 +24,10 @@ export const GET: APIRoute = ({ site }) => {
 
 - [GitHub repository](https://github.com/fabean/BurrowTime)
 - [Latest release](https://github.com/fabean/BurrowTime/releases/latest)
+
+## Session workflows
+
+BurrowTime v0.5.0 adds start/add --interactive, edit --interactive, optional -m/--message session notes, flexible local time input, and an Aggregate terminal view. Human timers can use options.time_precision minute; explicit seconds and agent timing remain exact. Log exports include messages, CLI aggregate --show-messages displays them, and m toggles messages independently in the terminal views. CLI aggregate accepts explicit --from/--to dates; shortcut ranges such as --week belong to log and report.
 
 ## Clockify export
 
