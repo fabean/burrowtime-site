@@ -10,11 +10,11 @@ const base = import.meta.env.BASE_URL;
 >
   <h2>Start with a guided form</h2>
   <p>
-    Use the optional wizard when you want to choose a recent project, browse its
-    tags, and review a timer before starting it. To record completed work, use
-    the add wizard instead:
+    Run <code>burrowtime start</code> without a project or start options in a
+    terminal to choose a recent project, browse its tags, and review a timer
+    before starting it. To record completed work, use the add wizard instead:
   </p>
-  <pre><code>burrowtime start --interactive
+  <pre><code>burrowtime start
 burrowtime add --interactive
 
 # Short forms
@@ -23,8 +23,12 @@ burrowtime add -i</code></pre>
   <p>
     Existing arguments prefill the form. For example,
     <code>burrowtime start -i "client portal" +PORTAL-42 --at "9am"</code>
-    starts with that project, tag, and time ready to review. Interactive commands
-    require a terminal; scripts can keep using ordinary commands with explicit flags.
+    starts with that project, tag, and time ready to review. Use
+    <code>--interactive</code> or <code>-i</code> explicitly when supplying a
+    project or start options. Global flags such as <code>--data-dir</code> still
+    allow automatic entry. Scripts and redirected commands must provide a
+    project; set <code>BURROWTIME_TUI=0</code> to disable automatic entry in a
+    terminal. The <code>watson start</code> command keeps its existing behavior.
   </p>
   <figure class="demo-frame">
     <img src={`${base}burrowtime-session-wizard.gif`}
@@ -36,7 +40,8 @@ burrowtime add -i</code></pre>
   <h3>Choose a project and tags</h3>
   <ul>
     <li>Type to filter projects, use the arrow keys to browse, and press Enter to select. Use Ctrl+N to create a new project.</li>
-    <li>At the tag step, enter new tags separated by commas, or highlight a suggestion and press Enter or Tab to add it. Selected tags disappear from the suggestions.</li>
+    <li>At the tag step, type to search existing tags or enter new tags separated by commas. Tab selects a matching suggestion; Enter adds typed tags. With the input empty, Enter selects the highlighted suggestion. Selected tags disappear from the suggestions.</li>
+    <li>Long project and tag lists stay within the terminal height and show the visible range and total count. Use Page Up / Page Down to browse pages, or Ctrl+U to clear a search. Resizing keeps the highlighted suggestion visible.</li>
     <li>Use Ctrl+N to finish selecting tags. Enter also advances when no suggestions remain.</li>
     <li>Enter accepts the start wizard's current-time default. The add wizard requires both start and end times.</li>
     <li>Add an optional message, then review the summary and press Enter to confirm. Esc goes back; Ctrl+C cancels without creating a session.</li>

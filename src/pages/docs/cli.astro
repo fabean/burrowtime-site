@@ -56,7 +56,7 @@ burrowtime stop --timer 4e169a2
 burrowtime stop --all</code></pre>
 
   <h2>Guided setup and editing</h2>
-  <pre><code>burrowtime start --interactive
+  <pre><code>burrowtime start
 burrowtime add --interactive
 burrowtime edit --interactive
 burrowtime edit -i 5f3a9c1</code></pre>
@@ -67,6 +67,13 @@ burrowtime edit -i 5f3a9c1</code></pre>
     <code>--interactive</code>; a terminal is required. See
     <a href="../sessions/">sessions and messages</a> for setup, and the
     <a href="../terminal-ui/">terminal UI guide</a> for editing controls.
+  </p>
+  <p>
+    Bare <code>burrowtime start</code> opens the start wizard automatically when
+    both input and output are terminals. Global flags such as
+    <code>--data-dir</code> are allowed. If you supply a project or start options,
+    use <code>-i</code> to request the wizard. Scripts still require a project,
+    and <code>BURROWTIME_TUI=0</code> disables automatic entry.
   </p>
 
   <h2>Local times and minute precision</h2>
